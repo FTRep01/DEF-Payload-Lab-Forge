@@ -1,0 +1,22 @@
+id: VAR-002
+name: "Controlled encoding variations"
+seed: 9001
+
+steps:
+  - id: encoded-a
+    generator: encoded_marker
+    family: staging
+    params:
+      value: LAB_ALPHA
+
+  - id: encoded-b
+    generator: encoded_marker
+    family: staging
+    params:
+      value: LAB_BETA
+
+  - id: encoded-c
+    generator: encoded_marker
+    family: staging
+    params:
+      value: LAB_GAMMA

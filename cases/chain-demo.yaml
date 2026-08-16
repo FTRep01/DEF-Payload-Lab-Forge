@@ -1,0 +1,39 @@
+id: CHAIN-001
+name: "Synthetic chained intrusion"
+seed: 1337
+
+steps:
+  - id: discovery
+    generator: process_marker
+    family: discovery
+    params:
+      action: system_inventory
+
+  - id: discovery-2
+    generator: process_marker
+    family: discovery
+    params:
+      action: environment_inventory
+
+  - id: staging
+    generator: encoded_marker
+    family: staging
+    params:
+      value: LAB_STAGING_TOKEN
+
+  - id: execution
+    generator: process_marker
+    family: execution
+    params:
+      action: simulated_execution
+
+  - id: execution-2
+    generator: process_marker
+    family: execution
+    params:
+      action: simulated_followup
+
+detections:
+  - rule: PLF-PROC-001
+  - rule: PLF-ENC-001
+  - rule: PLF-STAGE-001
